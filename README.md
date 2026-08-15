@@ -33,6 +33,21 @@ Este proyecto usa **H2 en memoria** como base de datos, por lo que no necesitas 
 
 > **Nota:** `spring.jpa.show-sql=true` está habilitado, por lo que verás el SQL generado por Hibernate en la consola — útil para entender qué consultas se ejecutan al interactuar con la API.
 
+### 2. Datos de ejemplo
+
+Al iniciar la aplicación se cargan automáticamente algunos registros de ejemplo (`src/main/resources/data.sql`), para que puedas probar `POST /songs` y `PATCH /albums/{id}/add-song/{song_id}` sin tener que crear géneros, artistas o álbumes a mano primero. Estos datos se recargan en cada arranque, igual que el resto de la base de datos.
+
+| Entidad  | ID  | Datos |
+|----------|-----|-------|
+| `genre`  | 901 | Rock |
+| `genre`  | 902 | Jazz |
+| `genre`  | 903 | Pop |
+| `artist` | 901 | Freddie Mercury |
+| `artist` | 902 | Ella Fitzgerald |
+| `album`  | 901 | A Night at the Opera (EMI, 1975) |
+
+> No se siembran canciones (`song`) — puedes crear las tuyas propias con `POST /songs`.
+
 ---
 
 ## Endpoints disponibles
