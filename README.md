@@ -2,7 +2,7 @@
 
 ## ¿Para qué sirve este repositorio?
 
-Este repositorio extiende la Songs API del laboratorio anterior (`week02-lab02`) añadiendo soporte para `Album` y un manejo de errores robusto usando **Spring Boot** y **PostgreSQL**.
+Este repositorio extiende la Songs API del laboratorio anterior (`week02-lab02`) añadiendo soporte para `Album` y un manejo de errores robusto usando **Spring Boot** y **H2**.
 
 El objetivo principal de esta sesión de laboratorio es que los estudiantes comprendan cómo gestionar correctamente los errores en una API REST con Spring Boot:
 
@@ -14,47 +14,22 @@ El objetivo principal de esta sesión de laboratorio es que los estudiantes comp
 
 ## Cómo ejecutar el proyecto
 
-### 1. Configurar las variables de entorno
-
-Copia el archivo de ejemplo y completa los valores:
-
-```bash
-cp .env.example .env
-```
-
-El archivo `.env.example` ya incluye los valores por defecto para desarrollo local:
-
-```env
-DB_HOST=localhost
-DB_PORT=5432
-DB_NAME=week03-db
-DB_USER=postgres
-DB_PASSWORD=postgres
-```
-
-### 2. Levantar la base de datos con Docker
-
-```bash
-docker compose up -d
-```
-
-Esto levantará un contenedor PostgreSQL con la siguiente configuración:
-
-| Parámetro    | Valor        |
-|--------------|--------------|
-| Host         | `localhost`  |
-| Puerto       | `5432`       |
-| Base de datos | `week03-db` |
-| Usuario      | `postgres`   |
-| Contraseña   | `postgres`   |
-
-### 3. Ejecutar la aplicación
+### 1. Ejecutar la aplicación
 
 ```bash
 ./mvnw spring-boot:run
 ```
 
 La API estará disponible en `http://localhost:8080`.
+
+Este proyecto usa **H2 en memoria** como base de datos, por lo que no necesitas levantar ningún contenedor ni configurar variables de entorno: la base de datos se crea automáticamente al iniciar la aplicación y se destruye al detenerla (los datos **no persisten** entre reinicios).
+
+| Parámetro       | Valor                                          |
+|-----------------|-------------------------------------------------|
+| URL JDBC        | `jdbc:h2:mem:week03-lab01;DB_CLOSE_DELAY=-1`   |
+| Usuario         | `sa`                                             |
+| Contraseña      | *(vacía)*                                        |
+| Consola H2      | `http://localhost:8080/h2-console`              |
 
 > **Nota:** `spring.jpa.show-sql=true` está habilitado, por lo que verás el SQL generado por Hibernate en la consola — útil para entender qué consultas se ejecutan al interactuar con la API.
 
@@ -66,7 +41,7 @@ La API estará disponible en `http://localhost:8080`.
 
 | Método   | Ruta          | Descripción                        | Posibles errores |
 |----------|---------------|------------------------------------|------------------|
-| `POST`   | `/songs/new`  | Crea una nueva canción             | `400` si el título es vacío o nulo |
+| `POST`   | `/songs`      | Crea una nueva canción             | `400` si el título es vacío o nulo |
 | `GET`    | `/songs`      | Retorna todas las canciones        | — |
 | `GET`    | `/songs/{id}` | Retorna una canción por ID         | `404` si no existe |
 | `DELETE` | `/songs/{id}` | Elimina una canción por ID         | — |
@@ -305,9 +280,9 @@ Descomenta los dos métodos `@ExceptionHandler` en `GlobalExceptionHandler.java`
 
 ## Stack tecnológico
 
-- **Java 21**
-- **Spring Boot 3.5.5** (Web, Data JPA)
-- **PostgreSQL 16** (via Docker)
+- **Java 26**
+- **Spring Boot 4.1.0** (Web, Data JPA)
+- **H2** (en memoria)
 - **Hibernate** (implementación JPA por defecto en Spring Boot)
 - **Spring Data JPA** (repositorios)
 - **RFC 9457 / ProblemDetail** (formato estándar de errores HTTP)
